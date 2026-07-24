@@ -1,0 +1,19 @@
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated root-level preview files
+/preview.png
+/preview-[0-9]*.png
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

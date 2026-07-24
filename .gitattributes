@@ -1,0 +1,12 @@
+# Keep project text files consistent for the Windows-first workflow.
+* text=auto
+*.py text eol=crlf
+*.md text eol=crlf
+*.txt text eol=crlf
+*.gitignore text eol=crlf
+*.gitattributes text eol=crlf
+
+# Images are binary and must never receive line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
