@@ -1,18 +1,19 @@
-# Social Preview Image Generator v1.0.0 Quick Start Guide
+# Social Preview Image Generator v1.0.1 Quick Start Guide
 
-This guide provides the fastest reliable Windows PowerShell workflow from download to a generated preview.
+This guide provides the fastest reliable Windows workflow from download to a generated preview. PowerShell is the primary shell; Command Prompt differences are included only where syntax materially differs.
 
 ## Contents
 
 - [1. Verify Python](#1-verify-python)
 - [2. Download or clone the project](#2-download-or-clone-the-project)
-- [3. Enter the project directory](#3-enter-the-project-directory)
+- [3. Enter and verify the project directory](#3-enter-and-verify-the-project-directory)
 - [4. Create and activate a virtual environment](#4-create-and-activate-a-virtual-environment)
 - [5. Install Pillow](#5-install-pillow)
-- [6. Add or identify a screenshot](#6-add-or-identify-a-screenshot)
-- [7. Generate previews](#7-generate-previews)
+- [6. Generate a bundled example](#6-generate-a-bundled-example)
+- [7. Generate a preview from your own screenshot](#7-generate-a-preview-from-your-own-screenshot)
 - [8. Locate and verify the result](#8-locate-and-verify-the-result)
-- [9. Run again after code changes](#9-run-again-after-code-changes)
+- [9. Return in a later PowerShell session](#9-return-in-a-later-powershell-session)
+- [10. Command Prompt differences](#10-command-prompt-differences)
 
 ## 1. Verify Python
 
@@ -20,31 +21,43 @@ From PowerShell:
 
 ```powershell
 py --version
-```
-
-Python 3.11 or newer is recommended. Verify `pip` through the same interpreter:
-
-```powershell
 py -m pip --version
 ```
 
+Python 3.11 or newer is recommended.
+
 ## 2. Download or clone the project
 
-After downloading and extracting the release ZIP, note the extracted folder. For a Git clone, use the repository URL supplied by its host:
+After downloading the release ZIP, extract it. For a Git clone, use the repository URL supplied by its host:
 
 ```powershell
 git clone <repository-url>
 ```
 
-## 3. Enter the project directory
+The repository root is the directory that directly contains `generate-social-preview.py`, `README.md`, and the `examples` folder.
 
-Example for an extracted folder in Downloads:
+## 3. Enter and verify the project directory
+
+`Set-Location` changes PowerShell's current working directory. It is equivalent to `cd`.
+
+A common extracted location is:
 
 ```powershell
-Set-Location "$HOME\Downloads\social-preview-image-generator"
+Set-Location -LiteralPath "$HOME\Downloads\social-preview-image-generator"
 ```
 
-Confirm the main script is present:
+Change the path to match the actual extracted or cloned directory. Do not copy a placeholder path such as `C:\path\to\...` unchanged.
+
+Confirm the location and main script:
+
+```powershell
+Get-Location
+Get-Item .\generate-social-preview.py
+```
+
+Why this matters: commands beginning with `.\` use paths relative to the current working directory. For example, `.\examples\input-desktop-browser-window.png` means “the named file inside the `examples` folder under the current directory.”
+
+If `Set-Location` fails, PowerShell reports an error and leaves you in the previous directory. If the prompt is already at the repository root, omit `Set-Location` and simply verify:
 
 ```powershell
 Get-Item .\generate-social-preview.py
@@ -52,66 +65,90 @@ Get-Item .\generate-social-preview.py
 
 ## 4. Create and activate a virtual environment
 
+A virtual environment is a project-local Python environment. It isolates Pillow from globally installed packages and improves repeatability.
+
 Create it once:
 
 ```powershell
 py -m venv .venv
 ```
 
-Activate it:
+This creates `.venv\Scripts\Activate.ps1`. Activate it in the current PowerShell session:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks script activation, allow it for the current PowerShell process only, then activate:
+When active, the prompt normally begins with `(.venv)`, and `python` and `pip` refer to the project environment.
+
+### Is a virtual environment required?
+
+No. The generator can run with any compatible Python installation that already has Pillow. A virtual environment is recommended because it provides dependency isolation. If the generator already ran successfully without one, there is no need to create a virtual environment retroactively for the files already produced.
+
+### If activation says the command is not recognized
+
+Check whether the activation script exists:
+
+```powershell
+Test-Path .\.venv\Scripts\Activate.ps1
+```
+
+- `False` usually means `.venv` was not created in the current directory, or PowerShell is in the wrong directory.
+- `True` means the file exists; a different activation error may be involved.
+
+### If PowerShell blocks script execution
+
+Allow activation only for the current PowerShell process, then activate:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-Activation is convenient but not mandatory. You can call the environment interpreter directly as shown later.
+This does not permanently change the machine-wide execution policy.
 
 ## 5. Install Pillow
 
 With the environment activated:
 
 ```powershell
-py -m pip install -r .\requirements.txt
+python -m pip install -r .\requirements.txt
 ```
 
-Without activating it:
+Confirm the interpreter and installed Pillow version:
+
+```powershell
+python -c "import sys; print(sys.executable)"
+python -c "import PIL; print(PIL.__version__)"
+```
+
+Without activation, call the environment interpreter directly:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
 ```
 
-Confirm the installed version:
+## 6. Generate a bundled example
+
+The repository includes four curated source/output pairs. Generate a new preview from the desktop browser-window source:
 
 ```powershell
-py -c "import PIL; print(PIL.__version__)"
+python .\generate-social-preview.py --input ".\examples\input-desktop-browser-window.png" --output ".\preview.png"
 ```
 
-## 6. Add or identify a screenshot
+The complete exact sequence for replacing all four curated outputs is in [Regenerate all curated example outputs](user-guide.md#10-regenerate-all-curated-example-outputs).
 
-Copy a PNG or JPEG screenshot into the project directory, or keep it elsewhere and pass its path. A convenient first-run filename is:
+## 7. Generate a preview from your own screenshot
 
-```text
-input.png
-```
-
-The input argument is still required; `input.png` is a convention, not an automatic default.
-
-## 7. Generate previews
+Copy a PNG or JPEG screenshot into the project directory, or pass its full path.
 
 ### PNG with explicit extension
 
 ```powershell
-py .\generate-social-preview.py --input ".\input.png"
+python .\generate-social-preview.py --input ".\input.png"
 ```
 
-Expected output file:
+Expected output:
 
 ```text
 preview.png
@@ -120,15 +157,15 @@ preview.png
 ### JPEG with explicit extension
 
 ```powershell
-py .\generate-social-preview.py --input ".\input.jpg"
+python .\generate-social-preview.py --input ".\input.jpg"
 ```
 
-The output remains PNG.
+The generated output remains PNG.
 
 ### Input without an extension
 
 ```powershell
-py .\generate-social-preview.py --input ".\input"
+python .\generate-social-preview.py --input ".\input"
 ```
 
 The script checks, in order:
@@ -142,37 +179,27 @@ input.jpeg
 ### Custom output name without an extension
 
 ```powershell
-py .\generate-social-preview.py --input ".\input.png" --output ".\home-preview"
+python .\generate-social-preview.py --input ".\input.png" --output ".\home-preview"
 ```
 
-Expected output file:
+Expected output:
 
 ```text
 home-preview.png
 ```
 
-### Custom folders
+### Custom output folder
 
 The output directory must already exist:
 
 ```powershell
 New-Item -ItemType Directory -Path .\generated -Force
-py .\generate-social-preview.py --input ".\screenshots\home-page.jpeg" --output ".\generated\home-preview.png"
+python .\generate-social-preview.py --input ".\input.png" --output ".\generated\home-preview.png"
 ```
-
-### Command Prompt difference
-
-From `cmd.exe`, activate with:
-
-```text
-.venv\Scripts\activate.bat
-```
-
-The Python run commands otherwise use the same paths and arguments.
 
 ## 8. Locate and verify the result
 
-List generated previews:
+List root-level previews:
 
 ```powershell
 Get-ChildItem .\*.png
@@ -184,10 +211,10 @@ Open the default output:
 Invoke-Item .\preview.png
 ```
 
-Verify dimensions and image mode with Pillow:
+Verify format, dimensions, and mode with Pillow:
 
 ```powershell
-py -c "from PIL import Image; im=Image.open(r'.\preview.png'); print(im.format, im.size, im.mode)"
+python -c "from PIL import Image; im=Image.open(r'.\preview.png'); print(im.format, im.size, im.mode)"
 ```
 
 Expected result:
@@ -198,14 +225,31 @@ PNG (1200, 630) RGB
 
 If `preview.png` already exists, the script leaves it unchanged and creates `preview-2.png`, then `preview-3.png`, and so on.
 
-## 9. Run again after code changes
+## 9. Return in a later PowerShell session
 
-After the initial setup, reactivate the existing environment when opening a new PowerShell session:
+Do not recreate `.venv`. Return to the repository, activate the existing environment, and run the generator:
 
 ```powershell
-Set-Location "$HOME\Downloads\social-preview-image-generator"
+Set-Location -LiteralPath "$HOME\Downloads\social-preview-image-generator"
 .\.venv\Scripts\Activate.ps1
-py .\generate-social-preview.py --input ".\input.png"
+python .\generate-social-preview.py --input ".\input.png"
 ```
+
+If PowerShell is already at the repository root, the shorter sequence is:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python .\generate-social-preview.py --input ".\input.png"
+```
+
+## 10. Command Prompt differences
+
+From `cmd.exe`, activate with:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+After activation, the Python generator commands use the same arguments and relative paths. PowerShell-specific commands such as `Set-Location`, `Get-Item`, `Remove-Item`, and `Get-FileHash` have different CMD equivalents; PowerShell remains the primary documented workflow.
 
 Use [user-guide.md](user-guide.md) for complete behavior and troubleshooting, or [cheat-sheet.md](cheat-sheet.md) for a compact reference.

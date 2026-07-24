@@ -131,7 +131,7 @@ def resolve_output_path(raw_output: str) -> Path:
     elif supplied.suffix.lower() != OUTPUT_EXTENSION:
         raise PreviewError(
             f"Unsupported output extension '{supplied.suffix}'. "
-            "Version 1.0.0 writes PNG files only."
+            "Version 1.0.1 writes PNG files only."
         )
 
     resolved = absolute_path(supplied)
@@ -165,7 +165,7 @@ def open_and_normalize_image(input_path: Path) -> Image.Image:
             if opened.format not in {"PNG", "JPEG"}:
                 raise PreviewError(
                     f"Unsupported decoded image format {opened.format!r}. "
-                    "Version 1.0.0 accepts PNG and JPEG images only."
+                    "Version 1.0.1 accepts PNG and JPEG images only."
                 )
             # EXIF orientation is common in JPEGs from phones and cameras.
             oriented = ImageOps.exif_transpose(opened)

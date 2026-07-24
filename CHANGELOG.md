@@ -2,6 +2,39 @@
 
 All notable changes to Social Preview Image Generator are documented here.
 
+## [1.0.1] - 2026-07-24
+
+### Release classification
+
+**Documentation and Curated Examples Update**
+
+Version 1.0.1 adds curated examples, expanded operational documentation, checksum guidance, and consistent three-part release identifiers. It remains behaviorally compatible with v1.0.0.
+
+### Added
+
+- Four curated user-owned source screenshots covering a desktop browser window, desktop snippet, mobile viewport, and mobile full-page capture.
+- Four corresponding 1200 × 630 RGB PNG outputs generated with the v1.0.0 image-processing behavior.
+- Exact PowerShell sequences for first-time setup and complete regeneration of all curated example outputs.
+- Preflight checks that confirm example inputs exist before any prior outputs are removed.
+- Expanded explanations of `Set-Location`, the current working directory, `.\` relative paths, `Remove-Item`, virtual environments, and `Activate.ps1`.
+- Screenshot terminology covering browser-window, snippet, viewport, full-screen, and full-page captures.
+- Apple iPhone and Safari full-page screenshot guidance with official Apple Support references and iOS preview-behavior notes.
+- Repository checksum generation and complete PowerShell verification guidance.
+- Example dimensions, aspect characteristics, rendered sizes, and output metadata.
+- Restored release-status, upgrade, version-history, path-with-spaces, output-writability, and input/output-collision guidance retained from v1.0.0.
+
+### Changed
+
+- Updated README, Quick Start Guide, User Guide, and Cheat Sheet to reference the bundled examples and v1.0.1 workflow.
+- Normalized prior two-part historical references to v1.0.0 and v0.1.0.
+- Updated two user-facing Python error messages to identify the current release as v1.0.1.
+- Regenerated `checksums/SHA256SUMS.txt` to cover the final public repository files, including all eight examples.
+
+### Unchanged
+
+- Generator CLI behavior, image-processing logic, visual constants, output geometry, and dependency range remain unchanged from v1.0.0.
+- The two Python source changes are release-version messages only; they do not affect generated pixels.
+
 ## [1.0.0] - 2026-07-24
 
 ### Release classification
@@ -46,7 +79,8 @@ Version 1.0.0 is a major refactor of the v0.1.0 Initial Prototype. It consolidat
 - Included the original prompt in Markdown and plain-text formats.
 - Included the original scripted-workflow documentation in Markdown and plain-text formats.
 - Included the original `generate-preview.py` and `generate-preview-light-shadow.py` prototype scripts and their notes.
-- Added `README.md`, `.gitattributes`, and `.gitignore` for repository use; only the two workflow release headings were normalized to v0.1.0.
+- Added `README.md`, `.gitattributes`, and `.gitignore` for repository use.
+- Normalized the two workflow release headings to v0.1.0 without changing the workflow instructions.
 
 ### Status
 
